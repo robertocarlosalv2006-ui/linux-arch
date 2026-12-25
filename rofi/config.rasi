@@ -1,0 +1,102 @@
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: " ";
+    display-run: " ";
+    drun-display-format: "{name}";
+    font: "Sans 11";
+}
+
+* {
+    bg:          #0d0d0de6;
+    bg-alt:      #1a1a1a;
+    fg:          #e0e0e0;
+    fg-alt:      #777777;
+    accent:      #ff5500;
+    accent-bg:   #2b140a;
+    border-col:  #ff5500;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            560px;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @border-col;
+    border-radius:    14px;
+    padding:          18px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing:  14px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border:           1px;
+    border-color:     #2f2f2f;
+    border-radius:    10px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "Sans Bold 12";
+}
+
+entry {
+    placeholder:       "Buscar aplicación...";
+    placeholder-color: @fg-alt;
+}
+
+listview {
+    lines:     6;
+    columns:   1;
+    fixed-height: true;
+    spacing:   6px;
+    scrollbar: false;
+}
+
+element {
+    padding:       8px 12px;
+    border-radius: 8px;
+    spacing:       12px;
+}
+
+element normal.normal {
+    background-color: transparent;
+}
+
+element selected.normal {
+    background-color: @accent-bg;
+    border:           1px;
+    border-color:     @accent;
+    text-color:       #ff7733;
+}
+
+element-icon {
+    size: 28px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+/* Corregir filas alternas blancas */
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element-text,
+element-icon {
+    background-color: transparent;
+    text-color:       inherit;
+}
