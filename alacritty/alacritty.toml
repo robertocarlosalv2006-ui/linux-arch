@@ -1,0 +1,45 @@
+[window]
+opacity = 0.88
+padding = { x = 14, y = 12 }
+decorations = "full"
+dynamic_title = true
+
+[font]
+size = 11.0
+normal = { family = "monospace", style = "Regular" }
+bold = { family = "monospace", style = "Bold" }
+
+[cursor]
+style = { shape = "Beam", blinking = "On" }
+
+[colors.primary]
+background = "#0d0d0d"
+foreground = "#e6e6e6"
+
+[colors.cursor]
+text = "#0d0d0d"
+cursor = "#ff5500"
+
+[colors.selection]
+text = "#ffffff"
+background = "#ff550055"
+
+[colors.normal]
+black   = "#141414"
+red     = "#ff3b30"
+green   = "#34c759"
+yellow  = "#ff9500"
+blue    = "#3b82f6"
+magenta = "#af52de"
+cyan    = "#32ade6"
+white   = "#d4d4d4"
+
+[colors.bright]
+black   = "#555555"
+red     = "#ff6961"
+green   = "#5de27e"
+yellow  = "#ffaa33"
+blue    = "#60a5fa"
+magenta = "#c77dff"
+cyan    = "#64d2ff"
+white   = "#ffffff"
