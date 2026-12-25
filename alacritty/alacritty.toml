@@ -22,7 +22,7 @@ cursor = "#ff5500"
 
 [colors.selection]
 text = "#ffffff"
-background = "#ff550055"
+background = "#4d1a00"
 
 [colors.normal]
 black   = "#141414"
