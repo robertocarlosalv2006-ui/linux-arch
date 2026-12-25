@@ -63,7 +63,7 @@ awful.screen.connect_for_each_screen(function(s)
         border_width = 2,
         border_color = "#ff5500",
         shape = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 12) end,
-        ontop = false,
+        ontop = true,
         visible = true,
         type = "dock"
     })
@@ -81,4 +81,24 @@ awful.screen.connect_for_each_screen(function(s)
         margins = 6,
         widget = wibox.container.margin
     }
+
+    -- Función para ocultar el dock si hay alguna ventana maximizada o en pantalla completa
+    local function actualizar_visibilidad()
+        local ocultar = false
+        for _, c in ipairs(s.clients) do
+            if not c.minimized and (c.maximized or c.fullscreen) then
+                ocultar = true
+                break
+            end
+        end
+        dock.visible = not ocultar
+    end
+
+    -- Escuchar cambios en las ventanas y escritorios
+    client.connect_signal("property::maximized", actualizar_visibilidad)
+    client.connect_signal("property::fullscreen", actualizar_visibilidad)
+    client.connect_signal("property::minimized", actualizar_visibilidad)
+    client.connect_signal("unmanage", actualizar_visibilidad)
+    client.connect_signal("manage", actualizar_visibilidad)
+    tag.connect_signal("property::selected", actualizar_visibilidad)
 end)
