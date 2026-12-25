@@ -100,3 +100,11 @@ element-icon {
     background-color: transparent;
     text-color:       inherit;
 }
+
+/* Texto blanco brillante en el buscador */
+entry {
+    background-color: transparent;
+    text-color:       #ffffff;
+    placeholder:       "Buscar aplicación...";
+    placeholder-color: #888888;
+}
