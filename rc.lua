@@ -563,6 +563,86 @@ client.connect_signal("request::titlebars", function(c)
         end)
     )
 
+    local icons_dir = gears.filesystem.get_configuration_dir() .. "icons/titlebar/"
+
+    -- Windows-style Minimize button
+    local min_btn = wibox.widget {
+        {
+            {
+                image  = icons_dir .. "win_min.svg",
+                resize = true,
+                widget = wibox.widget.imagebox
+            },
+            margins = 8,
+            widget = wibox.container.margin
+        },
+        forced_width = 46,
+        widget = wibox.container.background
+    }
+    min_btn:connect_signal("mouse::enter", function() min_btn.bg = "#333333" end)
+    min_btn:connect_signal("mouse::leave", function() min_btn.bg = nil end)
+    min_btn:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            gears.timer.delayed_call(function() c.minimized = true end)
+        end)
+    ))
+
+    -- Windows-style Maximize / Restore button
+    local max_icon = wibox.widget {
+        image  = icons_dir .. (c.maximized and "win_restore.svg" or "win_max.svg"),
+        resize = true,
+        widget = wibox.widget.imagebox
+    }
+    local max_btn = wibox.widget {
+        {
+            max_icon,
+            margins = 8,
+            widget = wibox.container.margin
+        },
+        forced_width = 46,
+        widget = wibox.container.background
+    }
+    max_btn:connect_signal("mouse::enter", function() max_btn.bg = "#333333" end)
+    max_btn:connect_signal("mouse::leave", function() max_btn.bg = nil end)
+    c:connect_signal("property::maximized", function()
+        max_icon.image = icons_dir .. (c.maximized and "win_restore.svg" or "win_max.svg")
+    end)
+    max_btn:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            c.maximized = not c.maximized
+            c:raise()
+        end)
+    ))
+
+    -- Windows-style Close button
+    local close_icon = wibox.widget {
+        image  = icons_dir .. "win_close.svg",
+        resize = true,
+        widget = wibox.widget.imagebox
+    }
+    local close_btn = wibox.widget {
+        {
+            close_icon,
+            margins = 8,
+            widget = wibox.container.margin
+        },
+        forced_width = 46,
+        widget = wibox.container.background
+    }
+    close_btn:connect_signal("mouse::enter", function()
+        close_btn.bg = "#e81123"
+        close_icon.image = icons_dir .. "win_close_hover.svg"
+    end)
+    close_btn:connect_signal("mouse::leave", function()
+        close_btn.bg = nil
+        close_icon.image = icons_dir .. "win_close.svg"
+    end)
+    close_btn:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            c:kill()
+        end)
+    ))
+
     awful.titlebar(c, { size = 30 }) : setup {
         { -- Left
             awful.titlebar.widget.iconwidget(c),
@@ -578,44 +658,10 @@ client.connect_signal("request::titlebars", function(c)
             layout  = wibox.layout.flex.horizontal
         },
         { -- Right
-            spacing = 8,
-            wibox.widget {
-                {
-                    image  = "/usr/share/icons/Papirus-Dark/24x24/actions/window-minimize.svg",
-                    resize = true,
-                    forced_width = 24,
-                    forced_height = 24,
-                    widget = wibox.widget.imagebox
-                },
-                margins = 4,
-                widget = wibox.container.margin,
-                buttons = gears.table.join(awful.button({}, 1, function() gears.timer.delayed_call(function() c.minimized = true end) end))
-            },
-            wibox.widget {
-                {
-                    image  = "/usr/share/icons/Papirus-Dark/24x24/actions/window-maximize.svg",
-                    resize = true,
-                    forced_width = 24,
-                    forced_height = 24,
-                    widget = wibox.widget.imagebox
-                },
-                margins = 4,
-                widget = wibox.container.margin,
-                buttons = gears.table.join(awful.button({}, 1, function() c.maximized = not c.maximized; c:raise() end))
-            },
-            wibox.widget {
-                {
-                    image  = "/usr/share/icons/Papirus-Dark/24x24/actions/window-close.svg",
-                    resize = true,
-                    forced_width = 24,
-                    forced_height = 24,
-                    widget = wibox.widget.imagebox
-                },
-                margins = 4,
-                widget = wibox.container.margin,
-                buttons = gears.table.join(awful.button({}, 1, function() c:kill() end))
-            },
-            layout = wibox.layout.fixed.horizontal()
+            min_btn,
+            max_btn,
+            close_btn,
+            layout = wibox.layout.fixed.horizontal
         },
         layout = wibox.layout.align.horizontal
     }
@@ -650,3 +696,33 @@ awful.spawn.with_shell("pgrep -x cbatticon || cbatticon")
 awful.spawn.with_shell("pgrep -x volumeicon || volumeicon")
 require("estilo_barra")
 awful.spawn.with_shell("pgrep -x xfsettingsd || xfsettingsd --daemon")
+awful.spawn.with_shell("gnome-keyring-daemon --start --components=secrets")
+
+-- Botón de energía en la esquina superior derecha y atajo Windows + X
+local btn_power = wibox.widget {
+    {
+        image  = "/usr/share/icons/Papirus-Dark/24x24/actions/system-shutdown.svg",
+        resize = true,
+        forced_width = 18,
+        forced_height = 18,
+        widget = wibox.widget.imagebox
+    },
+    left = 6, right = 8, top = 3, bottom = 3,
+    widget = wibox.container.margin,
+    buttons = gears.table.join(
+        awful.button({}, 1, function()
+            awful.spawn.with_shell("~/.config/awesome/powermenu.sh")
+        end)
+    )
+}
+
+awful.screen.connect_for_each_screen(function(s)
+    if s.mywibox and s.mywibox.widget and s.mywibox.widget.third then
+        s.mywibox.widget.third:add(btn_power)
+    end
+end)
+
+root.keys(gears.table.join(root.keys(),
+    awful.key({ modkey }, "x", function() awful.spawn.with_shell("~/.config/awesome/powermenu.sh") end,
+              {description = "menú de apagado", group = "launcher"})
+))
