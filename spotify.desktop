@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Spotify
+Comment=Reproduce música y podcasts
+Exec=flatpak run com.spotify.Client
+Icon=com.spotify.Client
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=spotify

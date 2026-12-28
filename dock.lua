@@ -56,7 +56,7 @@ awful.screen.connect_for_each_screen(function(s)
     local dock = wibox({
         screen = s,
         width = 58,
-        height = 310,
+        height = 350,
         x = 12,
         y = (s.geometry.height / 2) - 180,
         bg = "#0d0d0dCC",
@@ -77,6 +77,7 @@ awful.screen.connect_for_each_screen(function(s)
             crear_boton("/usr/share/icons/Papirus/48x48/apps/goterminal.svg", "alacritty -e opencode", "OpenCode AI"),
             crear_boton("/usr/share/icons/Papirus/48x48/apps/system-file-manager.svg", "thunar", "Archivos"),
             crear_boton("/usr/share/icons/Papirus/48x48/apps/applications-games.svg", "steam steam://rungameid/367520", "Hollow Knight"),
+            crear_boton("/usr/share/icons/Papirus/48x48/apps/com.spotify.Client.svg", "flatpak run com.spotify.Client", "Spotify"),
         },
         margins = 6,
         widget = wibox.container.margin
